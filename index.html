@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Game Concept Form</title>
+    <style>
+        :root {
+            /* Kept the cool primary colors */
+            --primary: #6a5acd;
+            --secondary: #ff7f50;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), #8a79e6);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 90, 205, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .btn:hover {
+            background-color: #5a4acd;
+            transform: translateY(-2px);
+        }
+        
+        .btn-submit {
+            background-color: var(--success);
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .example {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💡 First Game Concept Form</h1>
+            <p class="subtitle">A simple plan to start building your very first project!</p>
+        </header>
+        
+        <form id="gameDevForm" method="POST" action="https://sheetdb.io/api/v1/636cf7fb3ar6n">
+            
+            <div class="form-section">
+                <h2 class="section-title">1. Your Core Idea</h2>
+                
+                <div class="form-group">
+                    <label for="projectName" class="required">Project Name (What are we calling it?)</label>
+                    <input type="text" id="projectName" name="projectName" required placeholder="Example: Project Starfall, The Green Slime">
+                </div>
+                
+                <div class="form-group">
+                    <label for="elevatorPitch" class="required">The One-Sentence Idea (The "Hook")</label>
+                    <textarea id="elevatorPitch" name="elevatorPitch" required placeholder="Describe your game in 1 short sentence that makes it sound cool."></textarea>
+                    <div class="example">Example: "It's a fast-paced platformer where you can only jump backwards."</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="coreLoop" class="required">What You Actually *Do* (The Core Loop)</label>
+                    <textarea id="coreLoop" name="coreLoop" required placeholder="What is the main action the player repeats over and over? Keep it simple!"></textarea>
+                    <div class="example">Example: Move left/right → Jump over obstacle → Collect Coin → Repeat.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="xFactor" class="required">The Unique Fun Factor</label>
+                    <textarea id="xFactor" name="xFactor" required placeholder="What is the ONE unique feature that sets your game apart?"></textarea>
+                    <div class="example">Example: The physics are totally broken, and that's the point. Or: There is no score, only a timer.</div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">2. Game Type and Rules</h2>
+                
+                <div class="form-group">
+                    <label class="required">Genre (Select 1 or 2)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="genre-platformer" name="genre" value="2D Platformer">
+                            <label for="genre-platformer">2D Platformer</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="genre-shooter" name="genre" value="Top-Down Shooter">
+                            <label for="genre-shooter">Top-Down Shooter</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="genre-simple-arcade" name="genre" value="Simple Arcade/Endless Runner">
+                            <label for="genre-simple-arcade">Simple Arcade/Endless Runner</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="genre-puzzle" name="genre" value="Puzzle (Simple)">
+                            <label for="genre-puzzle">Puzzle (Simple)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="genre-visual-novel" name="genre" value="Visual Novel / Narrative">
+                            <label for="genre-visual-novel">Visual Novel / Narrative</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="genre-other" name="genre" value="Other">
+                            <label for="genre-other">Other (Explain below)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="coreMechanics" class="required">List The Main Rules/Abilities</label>
+                    <textarea id="coreMechanics" name="coreMechanics" required placeholder="List the 3 most important things the player can do."></textarea>
+                    <div class="example">Example: 1. Move left/right. 2. Jump. 3. Shoot a laser. **Keep this list small!**</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="progression" class="required">How Does The Player 'Win' or Progress?</label>
+                    <textarea id="progression" name="progression" required placeholder="What defines success in your game?"></textarea>
+                    <div class="example">Example: Reach the goal on a single level. Score 50 points. Survive for 60 seconds.</div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">3. Look & Feel (Theme & Style)</h2>
+                
+                <div class="form-group">
+                    <label for="theme" class="required">Setting/Theme (Where and When?)</label>
+                    <input type="text" id="theme" name="theme" required placeholder="Example: A dark forest, a spaceship, a busy kitchen">
+                    <div class="example">Try to choose a simple setting that requires less art.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="story" class="required">Main Character & Goal (If any)</label>
+                    <textarea id="story" name="story" required placeholder="Who is the player? What is their main goal in the game?"></textarea>
+                    <div class="example">Example: A lost cat trying to find its way home. A knight protecting a single tree.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inspirations" class="required">Games That Inspire This</label>
+                    <input type="text" id="inspirations" name="inspirations" required placeholder="List 1-2 games you like and are similar to your idea">
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">4. Simple Art & Sound Style</h2>
+                
+                <div class="form-group">
+                    <label for="artStyle" class="required">Art Style Target</label>
+                    <textarea id="artStyle" name="artStyle" required placeholder="Describe the look. Focus on simplicity for your first game!"></textarea>
+                    <div class="example">Example Options: **Pixel Art**, **Vector/Flat Design**, **Simple 3D Blocks**, or **Hand-Drawn Sketches**.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="colorPalette" class="required">Main Colors & Mood</label>
+                    <input type="text" id="colorPalette" name="colorPalette" required placeholder="Example: Mostly black and white, or bright primary colors (Red, Blue, Yellow). Mood: Calm, Scary, Energetic">
+                </div>
+                
+                <div class="form-group">
+                    <label for="audioDirection" class="required">Music/Sound Style</label>
+                    <input id="audioDirection" name="audioDirection" required placeholder="Example: 8-bit chiptune music, minimal sound effects, silence is key">
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">5. Scope & Tech (Keep it Small!)</h2>
+                
+                <div class="form-group">
+                    <label for="goalCompletionTime" class="required">Total Playtime for Completion (The Goal)</label>
+                    <input type="text" id="goalCompletionTime" name="goalCompletionTime" required placeholder="Example: 5-10 minutes (for the finished game/demo)">
+                    <div class="example">For a first project, this must be a very short experience!</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="updatePlan" class="required">Post-Launch/Update Plan</label>
+                    <textarea id="updatePlan" name="updatePlan" required placeholder="Do you plan to update this game? If so, what will the first monthly update include?"></textarea>
+                    <div class="example">**Required:** If the project continues, you must update the game at least once a month. **If the game is a single, finished experience, write 'One-off Project - No further updates planned'.**</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetEngine" class="required">Game Engine Choice & Key Tools</label>
+                    <input type="text" id="targetEngine" name="targetEngine" required placeholder="Unity, Unreal, Godot, GameMaker? (Please check with your lead first)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetPlatform" class="required">Target Platform</label>
+                    <input type="text" id="targetPlatform" name="targetPlatform" required placeholder="PC Only, Mobile (iOS/Android), Web Browser?">
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">6. Team & First Steps</h2>
+                
+                <div class="form-group">
+                    <label for="projectLead" class="required">Your Name</label>
+                    <input type="text" id="projectLead" name="projectLead" required placeholder="Who is creating this idea/document?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="required">Your Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your best email so we can contact you">
+                    <div class="example">This is where the lead can contact you about the submission.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamRoles" class="required">Team Roles (or just your name + role)</label>
+                    <textarea id="teamRoles" name="teamRoles" required placeholder="Example: [Name] - Programmer, [Name] - Artist, [Your Name] - Designer"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="firstTasks" class="required">The First 3 Steps (What to do immediately)</label>
+                    <textarea id="firstTasks" name="firstTasks" required placeholder="What are the very first three tasks you need to start development?"></textarea>
+                    <div class="example">Example: 1. Program character movement. 2. Design the main enemy sprite. 3. Block out Level 1.</div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-submit">Submit Your Game Concept</button>
+        </form>
+        
+        <div class="form-footer">
+            <p>Thank you for submitting your concept! We will review this plan to ensure it's a manageable and fun first project.</p>
+            <p><strong>Good luck and have fun building!</strong></p>
+        </div>
+    </div>
+</body>
+</html>
